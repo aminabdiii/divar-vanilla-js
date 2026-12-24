@@ -1,4 +1,5 @@
 import {
+  baseUrl,
   getPosts,
   getAllCategories,
   getAllSubCategories,
@@ -14,7 +15,6 @@ import {
 window.addEventListener('load', async function () {
   const categoryID = getUrlParam('categoryID');
   const searchValue = getUrlParam('value');
-  const baseUrl = 'https://divarapi.liara.run';
   const loader = document.querySelector('#loading-container');
   const postsContainer = document.querySelector('#posts-container');
   const cities = getFromLocalStorage('cities');

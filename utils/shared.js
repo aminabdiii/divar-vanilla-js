@@ -1,3 +1,4 @@
+import { baseUrl } from './config.js';
 import {
   getFromLocalStorage,
   getUrlParam,
@@ -5,8 +6,6 @@ import {
   getToken,
   showModal,
 } from './utils.js';
-
-const baseUrl = 'https://divarapi.liara.run';
 
 const getAllCities = async function () {
   const res = await fetch(`${baseUrl}/v1/location`);
