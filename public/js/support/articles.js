@@ -2,18 +2,16 @@ import {
   baseUrl,
   getAllSupportArticleAndCategory,
 } from '../../../utils/shared.js';
-import { getUrlParam } from '../../../utils/utils.js';
+import { loadPage, getUrlParam } from '../../../utils/utils.js';
 
-window.addEventListener('load', async function () {
+loadPage(async function () {
   const categoryID = getUrlParam('id');
 
-  const loadingContainer = document.querySelector('#loading-container');
   const breadcrumbSpan = document.querySelector('#breadcrumb span');
   const categoryInfo = document.querySelector('#category-info');
   const articlesContainer = document.querySelector('#articles');
 
   const categories = await getAllSupportArticleAndCategory();
-  loadingContainer.style.display = 'none';
 
   const category = categories.find(category => category._id === categoryID);
   category;

@@ -1,5 +1,6 @@
 import { baseUrl, getPostDetails } from '../../utils/shared.js';
 import {
+  loadPage,
   calculateRelativeTime,
   getFromLocalStorage,
   getToken,
@@ -9,9 +10,8 @@ import {
   showSwal,
 } from '../../utils/utils.js';
 
-window.addEventListener('load', async function () {
+loadPage(async function () {
   let noteID = null;
-  const loadingContainer = document.querySelector('#loading-container');
   const postTitle = document.querySelector('#post-title');
   const postLocation = document.querySelector('#post-location');
   const postDescription = document.querySelector('#post-description');
@@ -50,7 +50,6 @@ window.addEventListener('load', async function () {
     setToLocalStorage('recentSeen', [...postId]);
   }
 
-  loadingContainer.style.display = 'none';
 
   postTitle.innerHTML = post.title;
   postLocation.innerHTML = `${calculateRelativeTime(post.createdAt)} در ${

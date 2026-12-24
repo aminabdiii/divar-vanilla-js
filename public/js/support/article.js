@@ -2,16 +2,14 @@ import {
   getSupportArticleDetails,
   getSameArticles,
 } from '../../../utils/shared.js';
-import { getUrlParam } from '../../../utils/utils.js';
+import { loadPage, getUrlParam } from '../../../utils/utils.js';
 
-window.addEventListener('load', async function () {
-  const loadingContainer = document.querySelector('#loading-container');
+loadPage(async function () {
   const breadCrumbSpan = document.querySelector('#breadcrumb span');
   const articleTitle = document.querySelector('#article-title');
   const articleBody = document.querySelector('#article-body');
   const sameArticlesContainer = document.querySelector('#same-articles');
 
-  loadingContainer.style.display = 'none';
 
   const articleID = getUrlParam('id');
 

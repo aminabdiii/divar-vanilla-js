@@ -1,12 +1,14 @@
 import { baseUrl, getAllCategories } from '../../utils/shared.js';
-import { hideModal, isLogin } from '../../utils/utils.js';
+import { loadPage, hideModal, isLogin } from '../../utils/utils.js';
 
-window.addEventListener('load', async function () {
+loadPage(async function () {
   const isUserLogin = await isLogin();
-  if (!isUserLogin) location.href = '/pages/posts.html';
+  if (!isUserLogin) {
+    location.href = '/pages/posts.html';
+    return;
+  }
 
   const categoriesContainer = document.querySelector('#categories');
-  const loadingContainer = document.querySelector('#loading-container');
   const showCategories = document.querySelector('#show-categoies');
   const descriptionCheckbox = document.querySelector('#description-checkbox');
   const guide = document.querySelector('.guide');
@@ -16,7 +18,6 @@ window.addEventListener('load', async function () {
 
   const categories = await getAllCategories();
 
-  loadingContainer.style.display = 'none';
 
   const generateCategories = function (categories, title, id) {
     categoriesContainer.innerHTML = '';

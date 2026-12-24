@@ -122,7 +122,27 @@ const logout = function () {
   });
 };
 
+const loadPage = function (initialize) {
+  window.addEventListener('load', async function () {
+    const loader = document.querySelector('#loading-container');
+
+    try {
+      await initialize.call(this);
+    } catch (error) {
+      console.error('Page loading failed:', error);
+      const message = document.createElement('p');
+      message.setAttribute('role', 'alert');
+      message.className = 'page-load-error';
+      message.textContent = 'بارگذاری صفحه انجام نشد. صفحه را دوباره بارگذاری کنید.';
+      document.querySelector('main').prepend(message);
+    } finally {
+      loader.style.display = 'none';
+    }
+  });
+};
+
 export {
+  loadPage,
   setToLocalStorage,
   getFromLocalStorage,
   addParamToUrl,

@@ -5,6 +5,7 @@ import {
   getAllSubCategories,
 } from '../../utils/shared.js';
 import {
+  loadPage,
   getFromLocalStorage,
   addParamToUrl,
   calculateRelativeTime,
@@ -12,10 +13,9 @@ import {
   deleteUrlParam,
 } from '../../utils/utils.js';
 
-window.addEventListener('load', async function () {
+loadPage(async function () {
   const categoryID = getUrlParam('categoryID');
   const searchValue = getUrlParam('value');
-  const loader = document.querySelector('#loading-container');
   const postsContainer = document.querySelector('#posts-container');
   const cities = getFromLocalStorage('cities');
 
@@ -169,7 +169,6 @@ window.addEventListener('load', async function () {
     category => category.subCategories
   );
 
-  loader.style.display = 'none';
   const categoriesContainer = document.querySelector('.sidebar__category-list');
   categoriesContainer.innerHTML = '';
 

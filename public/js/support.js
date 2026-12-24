@@ -1,10 +1,10 @@
+import { loadPage } from '../../utils/utils.js';
 import {
   baseUrl,
   getAllSupportArticleAndCategory,
 } from '../../utils/shared.js';
 
-window.addEventListener('load', async function () {
-  const loadingContainer = document.querySelector('#loading-container');
+loadPage(async function () {
   const popularArticlesContainer = document.querySelector('#popular-articles');
   const createPostCategoriesContainer = document.querySelector(
     '#categories-container'
@@ -24,7 +24,6 @@ window.addEventListener('load', async function () {
 
   const allCategoryArticle = await getAllSupportArticleAndCategory();
 
-  loadingContainer.style.display = 'none';
 
   const popularCategoryArticle = allCategoryArticle.find(
     categoryArticle => categoryArticle.shortName === 'popular_articles'

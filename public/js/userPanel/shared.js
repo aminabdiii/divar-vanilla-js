@@ -1,17 +1,17 @@
-import { getToken, logout } from '../../../utils/utils.js';
+import { loadPage, getToken, logout } from '../../../utils/utils.js';
 import { baseUrl, getMe } from './../../../utils/shared.js';
 
-window.addEventListener('load', async function () {
+loadPage(async function () {
   const sidebarPhoneNumber = document.querySelector('#sidebar-phone-number');
 
   const logoutBtn = document.querySelector('#logout-btn');
-  const loading = document.querySelector('#loading-container');
 
   const token = getToken();
   const userInfos = await getMe();
 
   if (!userInfos) {
     location.href = '/pages/posts.html';
+    return;
   }
   console.log(userInfos.role);
 
@@ -19,5 +19,4 @@ window.addEventListener('load', async function () {
 
   logoutBtn.addEventListener('click', logout);
 
-  loading.style.display = 'none';
 });

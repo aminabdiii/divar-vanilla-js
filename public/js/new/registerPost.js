@@ -1,12 +1,11 @@
 import { baseUrl, getAllCities } from '../../../utils/shared.js';
-import { getToken, getUrlParam, showSwal } from '../../../utils/utils.js';
+import { loadPage, getToken, getUrlParam, showSwal } from '../../../utils/utils.js';
 
-window.addEventListener('load', async function () {
+loadPage(async function () {
   const categoryId = getUrlParam('subCategoryId');
   const categoryDetailsParagraph = document.querySelector(
     '.category_details p'
   );
-  const loadingContainer = document.querySelector('#loading-container');
   const dynamicFields = document.querySelector('#dynamic-fields');
   const registerForm = document.querySelector('#register-post-form');
   const registerBtn = document.querySelector('#register-btn');
@@ -97,7 +96,6 @@ window.addEventListener('load', async function () {
   //! use choices npm ==================================================
   const allLocation = await getAllCities();
 
-  loadingContainer.style.display = 'none';
 
   const filteredByNeighborhoods = allLocation.data.neighborhoods;
   const allCities = allLocation.data.cities;

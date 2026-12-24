@@ -1,10 +1,8 @@
 import { getAllCities } from '../../utils/shared.js';
-import { setToLocalStorage, getFromLocalStorage } from '../../utils/utils.js';
+import { loadPage, setToLocalStorage, getFromLocalStorage } from '../../utils/utils.js';
 
-window.addEventListener('load', function () {
-   const loader = document.querySelector('#loading-container');
-
-   getAllCities().then(response => {
+loadPage(async function () {
+   await getAllCities().then(response => {
       const containerPopularCities = document.querySelector('#popular-cities');
       const popularCities = response.data.cities.filter(city => city.popular);
       const searchInput = this.document.querySelector('#search-input');
@@ -52,7 +50,6 @@ window.addEventListener('load', function () {
             `
          );
       });
-      loader.style.display = 'none';
    });
 
    window.cityClickHandle = function (cityName, cityId) {
