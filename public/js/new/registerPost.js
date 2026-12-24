@@ -8,6 +8,7 @@ window.addEventListener('load', async function () {
   );
   const loadingContainer = document.querySelector('#loading-container');
   const dynamicFields = document.querySelector('#dynamic-fields');
+  const registerForm = document.querySelector('#register-post-form');
   const registerBtn = document.querySelector('#register-btn');
   const neighborhoodSelectInput = document.querySelector(
     '#neighborhood-select'
@@ -294,7 +295,8 @@ window.addEventListener('load', async function () {
     };
   });
 
-  registerBtn.addEventListener('click', async function () {
+  registerForm.addEventListener('submit', async function (event) {
+    event.preventDefault();
     // 2 validate (dynamic fields and static fields)
     for (let key in requestBodyCreatePost) {
       if (requestBodyCreatePost[key] === null) return;
@@ -342,4 +344,5 @@ window.addEventListener('load', async function () {
       );
     }
   });
+  registerBtn.disabled = false;
 });

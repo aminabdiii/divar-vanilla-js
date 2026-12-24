@@ -93,7 +93,7 @@
                <p class="login-modal__main-notic">قبل از ثبت آگهی، لطفاً وارد حساب خود شوید.</p>
                <p class="login-modal__main-notic">کد تأیید به این شماره پیامک می‌شود.</p>
                <div class="login-modal__form-wrapper">
-                  <form class="login-modal__form" action="#">
+                  <form class="login-modal__form" id="login-phone-form">
                      <input class="login-modal__input phone_Number_input" placeholder="شماره موبایل" />
                      <span class="step-1-login-form__error"></span>
                   </form>
@@ -107,7 +107,7 @@
                </div>
             </div>
             <div class="login-modal__footer">
-               <button class="login-modal__footer-btn submit_phone_number_btn">تایید</button>
+               <button type="submit" form="login-phone-form" class="login-modal__footer-btn submit_phone_number_btn">تایید</button>
             </div>
          </section>
          <section class="login_modal_step_2">
@@ -126,7 +126,7 @@
                </p>
 
                <div class="login-modal__form-wrapper">
-                  <form class="login-modal__form" action="#">
+                  <form class="login-modal__form" id="login-code-form">
                      <input class="login-modal__input code_input" maxlength="4" placeholder="کد تایید 4 رقمی" />
                      <span class="step-2-login-form__error"></span>
                   </form>
@@ -136,12 +136,12 @@
                </div>
             </div>
             <div class="login-modal__footer">
-               <button class="login-modal__footer-btn req_new_code_btn">درخواست کد</button>
+               <button type="button" class="login-modal__footer-btn req_new_code_btn">درخواست کد</button>
                <div class="request_timer">
                   <p>درخواست مجدد</p>
                   <span>10</span>
                </div>
-               <button class="login-modal__footer-btn login_btn">ورود</button>
+               <button type="submit" form="login-code-form" class="login-modal__footer-btn login_btn">ورود</button>
             </div>
          </section>
          <div class="overlay login_modal_overlay"></div>

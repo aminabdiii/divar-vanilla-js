@@ -342,10 +342,17 @@ button {
   position: relative;
   font-size: 1.2rem;
 }
+.search-submit {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
 .header__searchbar-icon {
   font-size: 1.4rem;
   position: absolute;
   right: 1rem;
+  z-index: 1000;
 }
 .header__left {
   display: flex;

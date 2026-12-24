@@ -19,6 +19,7 @@ window.addEventListener('load', async function () {
   );
   const uploader = document.querySelector('#uploader');
   //! </editpage-variebles>
+  const editForm = document.querySelector('#pills-edit');
   const submitChanges = document.querySelector('#submit-changes');
   const deleteBtn = document.querySelector('.delete-btn');
 
@@ -128,7 +129,8 @@ window.addEventListener('load', async function () {
   postTitleInput.value = userPost.title;
   postDescriptionInput.value = userPost.description;
 
-  submitChanges.addEventListener('click', async function () {
+  editForm.addEventListener('submit', async function (event) {
+    event.preventDefault();
     const formData = new FormData();
     formData.append('title', postTitleInput.value.trim());
     formData.append('description', postDescriptionInput.value.trim());
@@ -151,6 +153,8 @@ window.addEventListener('load', async function () {
       showSwal('تغییرات با موفقیت اعمال شدند', 'success', 'اوکی', () => {});
     }
   });
+
+  submitChanges.disabled = false;
 
   deleteBtn.addEventListener('click', async function () {
     showSwal(

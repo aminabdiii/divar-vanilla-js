@@ -41,6 +41,7 @@
   display: block;
 }
 
+.topbar .support-search-form,
 .topbar div {
   position: relative;
   width: max-content;

@@ -26,6 +26,24 @@ import {
 window.addParamToUrl = addParamToUrl;
 
 window.addEventListener('load', async function () {
+  const globalSearchInput = document.querySelector('#global_search_input');
+  globalSearchInput?.form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    addParamToUrl('value', globalSearchInput.value.trim());
+  });
+
+  document.querySelector('#login-phone-form')?.addEventListener('submit', function (event) {
+    event.preventDefault();
+    submitPhoneNumber();
+  });
+
+  document.querySelector('#login-code-form')?.addEventListener('submit', function (event) {
+    event.preventDefault();
+    verifyCode();
+  });
+
+  document.querySelector('.req_new_code_btn')?.addEventListener('click', requestOtpAgain);
+
   getAndShowCitiesInfo();
   getAndShowAllSocials();
 
@@ -38,7 +56,6 @@ window.addEventListener('load', async function () {
     document.title = `دیوار ${cities.length} شهر - نیازمندی‌ های رایگان، آگهی‌های خرید، فروش نو و دست دوم و کارکرده، استخدام و خدمات`;
   }
 
-  const globalSearchInput = document.querySelector('#global_search_input');
   const cityModalList = document.querySelector('#city_modal_list');
   const menu = document.querySelector('.dropdown-menu');
 
@@ -48,14 +65,6 @@ window.addEventListener('load', async function () {
   });
 
   // logoutLink.addEventListener('click', logout);
-
-  globalSearchInput?.addEventListener('keyup', function (event) {
-    if (event.key === 'Enter') {
-      const inputValue = event.target.value.trim();
-      event.preventDefault();
-      addParamToUrl('value', inputValue);
-    }
-  });
 
   let mostSearches = ['bmw', 'گوشی', 'مودم', 'لباس', 'لپ تاپ'];
   const searchbarModalOverlay = document.querySelector(
@@ -112,13 +121,8 @@ window.addEventListener('load', async function () {
   const loginModalHeaderBtn = document.querySelector(
     '.login-modal__header-btn'
   );
-  const submitPhoneNumberBtn = document.querySelector(
-    '.submit_phone_number_btn'
-  );
-  const loginBtn = document.querySelector('.login_btn');
   const phoneNumberInput = document.querySelector('.phone_Number_input');
   const codeInput = document.querySelector('.code_input');
-  const reqNewCodeBtn = document.querySelector('.req_new_code_btn');
   const createPostBtn = document.querySelector('.create_post_btn');
 
   let localCities = null;
@@ -501,21 +505,6 @@ window.addEventListener('load', async function () {
     hideModal('login-modal', 'login-modal--active');
     phoneNumberInput.value = '';
     codeInput.value = '';
-  });
-
-  submitPhoneNumberBtn?.addEventListener('click', function (event) {
-    event.preventDefault();
-    submitPhoneNumber();
-  });
-
-  loginBtn?.addEventListener('click', function (event) {
-    event.preventDefault();
-    verifyCode();
-  });
-
-  reqNewCodeBtn?.addEventListener('click', function (event) {
-    event.preventDefault();
-    requestOtpAgain();
   });
 
   showDropDownItems();

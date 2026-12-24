@@ -4,6 +4,7 @@ import { getToken } from '../../../utils/utils.js';
 window.addEventListener('load', async function () {
   const verifyInput = document.querySelector('#verify-input');
   const phoneNumber = document.querySelector('#phone-number');
+  const verifyForm = document.querySelector('.verify__national-code-form');
   const verifyBtn = document.querySelector('#verify-btn');
   const verifyContainer = document.querySelector('#verify-container');
   const verifyError = document.querySelector('#verify-error');
@@ -11,6 +12,7 @@ window.addEventListener('load', async function () {
   const token = getToken();
 
   const userInfos = await getMe();
+  if (!userInfos) return;
 
   if (userInfos.verified) {
     verifyContainer.innerHTML = '';
@@ -31,7 +33,8 @@ window.addEventListener('load', async function () {
     );
   }
 
-  verifyBtn.addEventListener('click', async function () {
+  verifyForm.addEventListener('submit', async function (event) {
+    event.preventDefault();
     const confirmCode = RegExp(/^\d{10}$/);
     const confirmCodeResult = confirmCode.test(verifyInput.value);
 
@@ -72,5 +75,6 @@ window.addEventListener('load', async function () {
     }
   });
 
+  verifyBtn.disabled = userInfos.verified;
   phoneNumber.innerHTML = `${userInfos.phone} فعال است`;
 });

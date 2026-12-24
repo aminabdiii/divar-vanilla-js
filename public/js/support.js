@@ -13,6 +13,15 @@ window.addEventListener('load', async function () {
   const removeIcon = document.querySelector('#remove-icon');
   const searchResult = this.document.querySelector('#search-result');
 
+  searchInput.form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const keyword = searchInput.value.trim();
+    if (keyword) {
+      const params = new URLSearchParams({ key: keyword });
+      location.href = `/pages/support/search.html?${params}`;
+    }
+  });
+
   const allCategoryArticle = await getAllSupportArticleAndCategory();
 
   loadingContainer.style.display = 'none';
@@ -61,12 +70,8 @@ window.addEventListener('load', async function () {
   const articles = allCategoryArticle.flatMap(category => category.articles);
   articles;
 
-  searchInput.addEventListener('keyup', function (event) {
+  searchInput.addEventListener('input', function (event) {
     if (event.target.value.trim()) {
-      if (event.keyCode === 13) {
-        location.href = `/pages/support/search.html?key=${event.target.value.trim()}`;
-      }
-
       removeIcon.classList.add('active');
       searchResult.classList.add('active');
 
@@ -76,7 +81,7 @@ window.addEventListener('load', async function () {
 
       if (filteredArticles.length) {
         searchResult.innerHTML = `
-        <a href="">
+        <a href="/pages/support/search.html?${new URLSearchParams({ key: event.target.value.trim() })}">
             <i class="bi bi-search"></i>
             ${event.target.value}
         </a>
@@ -94,7 +99,7 @@ window.addEventListener('load', async function () {
         });
       } else {
         searchResult.innerHTML = `
-         <a href="">
+         <a href="/pages/support/search.html?${new URLSearchParams({ key: event.target.value.trim() })}">
               <i class="bi bi-search"></i>
               ${event.target.value}
             </a>
